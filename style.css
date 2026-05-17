@@ -1,0 +1,169 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: #f5f5f5;
+  color: #333;
+  max-width: 600px;
+  margin: 0 auto;
+  min-height: 100vh;
+}
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+header {
+  background: #4A90D9;
+  color: white;
+  padding: 16px;
+  text-align: center;
+}
+header h1 { font-size: 20px; }
+#current-date { font-size: 14px; margin-top: 4px; opacity: 0.9; }
+
+#main-content { flex: 1; padding: 16px; overflow-y: auto; }
+.page { display: none; }
+.page.active { display: block; }
+
+/* 日记页面 */
+#diary-input {
+  width: 100%;
+  height: 180px;
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+  resize: vertical;
+  line-height: 1.6;
+}
+#diary-input:focus { outline: none; border-color: #4A90D9; }
+#rating-area {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+}
+#rating-stars { display: flex; gap: 4px; flex-wrap: wrap; }
+.rating-star {
+  width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid #ddd;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 14px;
+  background: white;
+}
+.rating-star.active { background: #FFD700; border-color: #FFC107; color: white; }
+.rating-star:hover { background: #FFF3CD; }
+#save-btn {
+  width: 100%;
+  padding: 12px;
+  background: #4A90D9;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+#save-btn:hover { background: #357ABD; }
+#save-status { text-align: center; margin-top: 8px; font-size: 14px; color: #4CAF50; }
+
+/* 底部导航 */
+#bottom-nav {
+  display: flex;
+  background: white;
+  border-top: 1px solid #eee;
+  padding: 8px 0;
+}
+.nav-btn {
+  flex: 1;
+  padding: 8px 4px;
+  border: none;
+  background: none;
+  font-size: 12px;
+  cursor: pointer;
+  color: #999;
+  border-radius: 4px;
+}
+.nav-btn.active { color: #4A90D9; font-weight: bold; }
+.nav-btn:hover { background: #f0f0f0; }
+
+/* 总结页面 */
+#summary-header { margin-bottom: 16px; }
+#summary-period-select {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  background: white;
+}
+#summary-content {
+  background: white;
+  padding: 16px;
+  border-radius: 8px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  min-height: 200px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+#go-compare-btn, .back-btn {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 12px;
+}
+#go-compare-btn { background: #FF9800; color: white; }
+.back-btn { background: #f0f0f0; color: #666; }
+#go-compare-btn:hover { background: #F57C00; }
+.back-btn:hover { background: #ddd; }
+
+/* 对比页面 */
+#compare-header {
+  display: flex; gap: 8px; align-items: center; margin-bottom: 16px;
+}
+#compare-header select {
+  flex: 1; padding: 8px; font-size: 14px;
+  border: 2px solid #ddd; border-radius: 8px; background: white;
+}
+#compare-content { margin-bottom: 16px; }
+.compare-block {
+  display: flex; gap: 12px; margin-bottom: 16px;
+}
+.compare-col {
+  flex: 1; background: white; padding: 12px; border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+.compare-col h3 { font-size: 14px; margin-bottom: 8px; }
+.compare-col .score { font-size: 24px; font-weight: bold; color: #4A90D9; }
+.compare-col ul { list-style: none; font-size: 13px; line-height: 1.8; }
+.trend-result {
+  background: #e3f2fd; padding: 12px; border-radius: 8px; text-align: center;
+  font-size: 16px; font-weight: bold;
+}
+.trend-result.up { background: #e8f5e9; color: #2E7D32; }
+.trend-result.down { background: #fbe9e7; color: #C62828; }
+.trend-result.flat { background: #fff3e0; color: #E65100; }
+#trend-chart {
+  background: white; padding: 16px; border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+.chart-title { font-weight: bold; margin-bottom: 12px; }
+.chart-bars { display: flex; align-items: flex-end; gap: 8px; height: 120px; padding: 0 8px; }
+.chart-bar {
+  flex: 1; background: #4A90D9; border-radius: 4px 4px 0 0;
+  position: relative; min-width: 20px;
+  transition: height 0.3s;
+}
+.chart-bar .bar-label {
+  position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%);
+  font-size: 11px; white-space: nowrap; color: #666;
+}
+.chart-bar .bar-value {
+  position: absolute; top: -18px; left: 50%; transform: translateX(-50%);
+  font-size: 11px; font-weight: bold;
+}

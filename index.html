@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我到底做了啥</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>我到底做了啥</h1>
+      <div id="current-date"></div>
+    </header>
+    <main id="main-content">
+      <!-- 首页: 日记填写 -->
+      <div id="page-diary" class="page active">
+        <textarea id="diary-input" placeholder="今天做了什么？写下你的日常..."></textarea>
+        <div id="rating-area">
+          <span>自我评分:</span>
+          <div id="rating-stars"></div>
+        </div>
+        <button id="save-btn">保存今日记录</button>
+        <div id="save-status"></div>
+      </div>
+      <!-- 总结页面 -->
+      <div id="page-summary" class="page">
+        <div id="summary-header">
+          <select id="summary-period-select"></select>
+        </div>
+        <div id="summary-content"></div>
+        <button id="go-compare-btn">📊 数据对比</button>
+        <button id="back-from-summary" class="back-btn">← 返回首页</button>
+      </div>
+      <!-- 对比页面 -->
+      <div id="page-compare" class="page">
+        <div id="compare-header">
+          <select id="compare-a-select"></select>
+          <span>vs</span>
+          <select id="compare-b-select"></select>
+        </div>
+        <div id="compare-content"></div>
+        <div id="trend-chart"></div>
+        <button id="back-from-compare" class="back-btn">← 返回</button>
+      </div>
+    </main>
+    <nav id="bottom-nav">
+      <button class="nav-btn" data-page="diary">📝 写日记</button>
+      <button class="nav-btn" data-page="summary-week">📊 周总结</button>
+      <button class="nav-btn" data-page="summary-month">📈 月总结</button>
+      <button class="nav-btn" data-page="summary-year">📅 年总结</button>
+    </nav>
+  </div>
+  <script src="storage.js"></script>
+  <script src="summary.js"></script>
+  <script src="compare.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
